@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph & Tree Traversal Trainer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌳 Traversal Trainer</h1>
+            <p class="subtitle">Learn DFS, BFS, and Tree Traversals interactively</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Control Panel -->
+            <aside class="control-panel">
+                <div class="panel-section">
+                    <h3>Traversal Mode</h3>
+                    <select id="traversalMode" class="mode-select">
+                        <optgroup label="Graph Traversals">
+                            <option value="dfs">Depth-First Search (DFS)</option>
+                            <option value="bfs">Breadth-First Search (BFS)</option>
+                        </optgroup>
+                        <optgroup label="Tree Traversals">
+                            <option value="preorder">Preorder (Root-Left-Right)</option>
+                            <option value="inorder">Inorder (Left-Root-Right)</option>
+                            <option value="postorder">Postorder (Left-Right-Root)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Actions</h3>
+                    <button id="generateBtn" class="btn btn-primary">
+                        🔄 Generate New Exercise
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary">
+                        ↩️ Reset Current
+                    </button>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Progress</h3>
+                    <div class="progress-info">
+                        <div class="progress-item">
+                            <span class="label">Remaining:</span>
+                            <span id="remainingCount" class="value">0</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="label">Correct:</span>
+                            <span id="correctCount" class="value correct">0</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="label">Mistakes:</span>
+                            <span id="mistakeCount" class="value incorrect">0</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Traversal Order</h3>
+                    <div id="traversalOrder" class="traversal-order">
+                        <span class="placeholder">Click nodes in order...</span>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Expected Sequence</h3>
+                    <div id="expectedSequence" class="expected-sequence">
+                        <span class="placeholder">Generate an exercise to see the sequence</span>
+                    </div>
+                    <label class="show-answer-toggle">
+                        <input type="checkbox" id="showAnswerToggle">
+                        <span>Show expected sequence</span>
+                    </label>
+                </div>
+
+                <div class="panel-section algorithm-info">
+                    <h3>Algorithm Info</h3>
+                    <div id="algorithmDescription" class="algorithm-description">
+                        Select a mode to see algorithm details.
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Visualization Area -->
+            <main class="visualization-area">
+                <div id="messageOverlay" class="message-overlay hidden">
+                    <div class="message-content">
+                        <span id="messageIcon">✔</span>
+                        <span id="messageText">Exercise completed!</span>
+                    </div>
+                </div>
+                <svg id="graphCanvas"></svg>
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-color start"></span>
+                        <span>Start Node</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color neutral"></span>
+                        <span>Unvisited</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color correct"></span>
+                        <span>Correct</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color incorrect"></span>
+                        <span>Incorrect</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="traversal.js"></script>
+    <script src="graph.js"></script>
+    <script src="tree.js"></script>
+    <script src="renderer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
